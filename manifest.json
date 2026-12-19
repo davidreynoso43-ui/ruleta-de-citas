@@ -1,0 +1,15 @@
+{
+  "name": "Ruleta de Citas",
+  "short_name": "Citas",
+  "description": "Gira la ruleta y descubre vuestro próximo plan en pareja.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7E7CE",
+  "theme_color": "#5B1A2B",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

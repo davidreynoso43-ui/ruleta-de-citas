@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5B1A2B">
+  <meta name="description" content="Ruleta de Citas: gira la ruleta y descubre vuestro próximo plan en pareja.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ruleta de Citas">
+  <title>Ruleta de Citas</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1 class="titulo"><span aria-hidden="true">💞</span> Ruleta de Citas</h1>
+    <nav class="acciones-cabecera">
+      <button class="btn-icono" id="btnAbrirIdeas" aria-label="Añadir ideas propias">
+        <span aria-hidden="true">➕</span><small>Ideas</small>
+      </button>
+      <button class="btn-icono" id="btnAbrirHistorial" aria-label="Ver historial de citas">
+        <span aria-hidden="true">📖</span><small>Historial</small>
+        <b class="contador" id="contadorHistorial" hidden>0</b>
+      </button>
+    </nav>
+  </header>
+
+  <main class="contenido">
+    <section class="filtros" aria-label="Filtros">
+      <div class="grupo-filtro">
+        <h2>Presupuesto</h2>
+        <div class="chips" role="radiogroup" data-filtro="presupuesto">
+          <button class="chip activo" role="radio" aria-checked="true" data-valor="todos">✨ Todos</button>
+          <button class="chip" role="radio" aria-checked="false" data-valor="gratis">🆓 Gratis</button>
+          <button class="chip" role="radio" aria-checked="false" data-valor="barato">🪙 Barato</button>
+          <button class="chip" role="radio" aria-checked="false" data-valor="especial">💎 Especial</button>
+        </div>
+      </div>
+      <div class="grupo-filtro">
+        <h2>Lugar</h2>
+        <div class="chips" role="radiogroup" data-filtro="lugar">
+          <button class="chip activo" role="radio" aria-checked="true" data-valor="todos">✨ Todos</button>
+          <button class="chip" role="radio" aria-checked="false" data-valor="casa">🏠 En casa</button>
+          <button class="chip" role="radio" aria-checked="false" data-valor="calle">🌆 En la calle</button>
+        </div>
+      </div>
+      <label class="interruptor">
+        <input type="checkbox" id="evitarHechos">
+        <span class="pista" aria-hidden="true"></span>
+        Evitar planes que ya hicimos
+      </label>
+    </section>
+
+    <section class="zona-ruleta" aria-label="Ruleta">
+      <div class="ruleta-marco">
+        <div class="puntero" id="puntero" aria-hidden="true"></div>
+        <canvas id="ruleta" class="ruleta" role="img" aria-label="Ruleta con planes de citas"></canvas>
+        <button class="centro-ruleta" id="btnCentro" aria-label="Girar la ruleta">💗</button>
+      </div>
+      <p class="info-ideas" id="infoIdeas" aria-live="polite"></p>
+      <button class="btn btn-principal btn-girar" id="btnGirar">Girar 🎡</button>
+    </section>
+  </main>
+
+  <!-- Resultado -->
+  <dialog class="modal modal-resultado" id="modalResultado" aria-labelledby="resNombre">
+    <div class="tarjeta-resultado">
+      <p class="res-antetitulo">Vuestra próxima cita es…</p>
+      <div class="res-emoji" id="resEmoji">💖</div>
+      <h2 class="res-nombre" id="resNombre"></h2>
+      <p class="res-descripcion" id="resDescripcion"></p>
+      <div class="res-etiquetas" id="resEtiquetas"></div>
+      <div class="res-botones">
+        <button class="btn btn-principal" id="btnHecho">¡Hecho! 💖</button>
+        <button class="btn btn-secundario" id="btnOtraVez">Girar otra vez 🎡</button>
+      </div>
+      <button class="btn-texto" id="btnCerrarResultado">Cerrar</button>
+    </div>
+  </dialog>
+
+  <!-- Ideas propias -->
+  <dialog class="modal hoja" id="modalIdeas" aria-labelledby="tituloIdeas">
+    <div class="hoja-contenido">
+      <div class="hoja-cabecera">
+        <h2 id="tituloIdeas">Añadir idea propia</h2>
+        <button class="btn-cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      </div>
+      <form id="formIdea" class="formulario" autocomplete="off">
+        <div class="fila">
+          <label class="campo campo-emoji">
+            <span>Emoji</span>
+            <input type="text" id="ideaEmoji" maxlength="4" placeholder="💝">
+          </label>
+          <label class="campo campo-crecer">
+            <span>Plan</span>
+            <input type="text" id="ideaNombre" maxlength="60" placeholder="Ej.: Ir a ver patos al lago" required>
+          </label>
+        </div>
+        <label class="campo">
+          <span>Descripción (opcional)</span>
+          <input type="text" id="ideaDescripcion" maxlength="120" placeholder="Un detalle que lo haga especial">
+        </label>
+        <label class="campo">
+          <span>Categoría</span>
+          <select id="ideaCategoria">
+            <option>Romántico</option>
+            <option>Gastronomía</option>
+            <option>Relax</option>
+            <option>Diversión</option>
+            <option>Aventura</option>
+            <option>Cultura</option>
+            <option>Creativo</option>
+            <option>Juegos</option>
+          </select>
+        </label>
+        <fieldset class="campo">
+          <legend>Presupuesto</legend>
+          <div class="opciones">
+            <label><input type="radio" name="ideaPresupuesto" value="gratis" checked><span>🆓 Gratis</span></label>
+            <label><input type="radio" name="ideaPresupuesto" value="barato"><span>🪙 Barato</span></label>
+            <label><input type="radio" name="ideaPresupuesto" value="especial"><span>💎 Especial</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="campo">
+          <legend>Lugar</legend>
+          <div class="opciones">
+            <label><input type="radio" name="ideaLugar" value="casa" checked><span>🏠 En casa</span></label>
+            <label><input type="radio" name="ideaLugar" value="calle"><span>🌆 En la calle</span></label>
+          </div>
+        </fieldset>
+        <button type="submit" class="btn btn-principal">Guardar idea 💌</button>
+      </form>
+
+      <h3 class="subtitulo">Mis ideas</h3>
+      <ul class="lista" id="listaPropias"></ul>
+      <p class="vacio" id="vacioPropias">Aún no habéis añadido ideas propias.</p>
+    </div>
+  </dialog>
+
+  <!-- Historial -->
+  <dialog class="modal hoja" id="modalHistorial" aria-labelledby="tituloHistorial">
+    <div class="hoja-contenido">
+      <div class="hoja-cabecera">
+        <h2 id="tituloHistorial">Nuestro historial 📖</h2>
+        <button class="btn-cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      </div>
+      <p class="resumen-historial" id="resumenHistorial"></p>
+      <ul class="lista" id="listaHistorial"></ul>
+      <p class="vacio" id="vacioHistorial">Todavía no hay citas marcadas como hechas. ¡A girar! 🎡</p>
+      <button class="btn-texto peligro" id="btnBorrarHistorial" hidden>Borrar todo el historial</button>
+    </div>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
