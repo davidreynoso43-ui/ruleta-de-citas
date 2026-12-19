@@ -1,93 +1,225 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-tema="claro">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#5B1A2B">
-  <meta name="description" content="Ruleta de Citas: gira la ruleta y descubre vuestro próximo plan en pareja.">
+  <meta name="theme-color" content="#4A0E1F">
+  <meta name="description" content="Ruleta de Citas de José & Zareli: gira, rasca y descubre vuestra próxima cita.">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Ruleta de Citas">
-  <title>Ruleta de Citas</title>
+  <meta name="apple-mobile-web-app-title" content="Citas J&Z">
+  <title>Ruleta de Citas · José & Zareli</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Iconos SVG de línea fina -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.7 4.8 4.8 1.7-4.8 1.7L12 16.5l-1.7-4.8L5.5 10l4.8-1.7z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+      <symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/><path d="M5 11.5v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.5 3.5h11l4 5.5L12 20.5 2.5 9z"/><path d="M2.5 9h19M12 20.5L8.5 9l3.5-5.5L15.5 9z"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-mole" viewBox="0 0 24 24"><path d="M12 2v3.5M9 21V11l3-5.5 3 5.5v10M6 21h12M10.5 14h3M10.5 17.5h3"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><path d="M3.5 8h17v4h-17zM5 12v9h14v-9M12 8v13"/><path d="M12 8S10.6 3.2 8 3.6C6 4 6.6 8 12 8zM12 8s1.4-4.8 4-4.4C18 4 17.4 8 12 8z"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21.5c4 0 7-2.7 7-6.8 0-3.7-2.6-6.2-4.3-8.2-.4 2-1.4 3.2-2.7 3.9C12 7.4 10.5 4.3 8 2.5c.3 3.6-3 6.3-3 11.2 0 4.8 3 7.8 7 7.8z"/><path d="M12 21.5c-1.7 0-3-1.3-3-3.2 0-2 1.7-3 3-4.8 1.3 1.8 3 2.8 3 4.8 0 1.9-1.3 3.2-3 3.2z"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v12M7.5 8L12 3.5 16.5 8M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.4A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.4C1.6 7 3.8 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.2 0 5.4 3 4.2 6.6C19.5 15.4 12 20 12 20z"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.5 3l2 4c1.3 2 2.5 3 4.5 3H21M3 17h3.5c1.6 0 2.7-.6 3.7-1.9M14 8.9C15 7.6 16.1 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5a3.5 3.5 0 0 0 3.8 4M16 6h3.5a3.5 3.5 0 0 1-3.8 4M12 13v4M8.5 21h7M9.5 17h5v4h-5z"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 5.5H9l-6 6.5 6 6.5h12z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    </defs>
+  </svg>
+
   <header class="cabecera">
-    <h1 class="titulo"><span aria-hidden="true">💞</span> Ruleta de Citas</h1>
-    <nav class="acciones-cabecera">
-      <button class="btn-icono" id="btnAbrirIdeas" aria-label="Añadir ideas propias">
-        <span aria-hidden="true">➕</span><small>Ideas</small>
+    <div class="marca">
+      <p class="antetitulo">Ruleta de Citas</p>
+      <h1 class="nombres">José <span class="amp">&amp;</span> Zareli</h1>
+    </div>
+    <div class="acciones-cabecera">
+      <button class="btn-icono" id="btnSonido" aria-label="Silenciar sonido" aria-pressed="true">
+        <svg class="i"><use href="#i-sound"/></svg>
       </button>
-      <button class="btn-icono" id="btnAbrirHistorial" aria-label="Ver historial de citas">
-        <span aria-hidden="true">📖</span><small>Historial</small>
-        <b class="contador" id="contadorHistorial" hidden>0</b>
+      <button class="btn-icono" id="btnTema" aria-label="Cambiar a modo noche">
+        <svg class="i"><use href="#i-moon"/></svg>
       </button>
-    </nav>
+    </div>
   </header>
 
   <main class="contenido">
-    <section class="filtros" aria-label="Filtros">
+    <!-- Estadísticas -->
+    <section class="stats" aria-label="Nuestras estadísticas">
+      <div class="stat">
+        <svg class="i"><use href="#i-heart"/></svg>
+        <div><b id="statTotal">0</b><span>citas hechas</span></div>
+      </div>
+      <div class="stat">
+        <svg class="i"><use href="#i-flame"/></svg>
+        <div><b id="statRacha">0</b><span id="statRachaTxt">semanas de racha</span></div>
+      </div>
+      <div class="stat">
+        <svg class="i"><use href="#i-calendar"/></svg>
+        <div><b id="statMes">0</b><span>este mes</span></div>
+      </div>
+    </section>
+
+    <!-- Filtros normales -->
+    <section class="tarjeta filtros" id="filtrosNormales" aria-label="Filtros">
       <div class="grupo-filtro">
         <h2>Presupuesto</h2>
-        <div class="chips" role="radiogroup" data-filtro="presupuesto">
-          <button class="chip activo" role="radio" aria-checked="true" data-valor="todos">✨ Todos</button>
-          <button class="chip" role="radio" aria-checked="false" data-valor="gratis">🆓 Gratis</button>
-          <button class="chip" role="radio" aria-checked="false" data-valor="barato">🪙 Barato</button>
-          <button class="chip" role="radio" aria-checked="false" data-valor="especial">💎 Especial</button>
+        <div class="chips" role="radiogroup" aria-label="Presupuesto" data-filtro="presupuesto">
+          <button class="chip" role="radio" data-valor="todos"><svg class="i"><use href="#i-sparkle"/></svg><span>Todos</span></button>
+          <button class="chip" role="radio" data-valor="gratis"><svg class="i"><use href="#i-tag"/></svg><span>Gratis</span></button>
+          <button class="chip" role="radio" data-valor="barato"><svg class="i"><use href="#i-coin"/></svg><span>Barato</span></button>
+          <button class="chip" role="radio" data-valor="especial"><svg class="i"><use href="#i-gem"/></svg><span>Especial</span></button>
         </div>
       </div>
       <div class="grupo-filtro">
         <h2>Lugar</h2>
-        <div class="chips" role="radiogroup" data-filtro="lugar">
-          <button class="chip activo" role="radio" aria-checked="true" data-valor="todos">✨ Todos</button>
-          <button class="chip" role="radio" aria-checked="false" data-valor="casa">🏠 En casa</button>
-          <button class="chip" role="radio" aria-checked="false" data-valor="calle">🌆 En la calle</button>
+        <div class="chips" role="radiogroup" aria-label="Lugar" data-filtro="lugar">
+          <button class="chip" role="radio" data-valor="todos"><svg class="i"><use href="#i-sparkle"/></svg><span>Todos</span></button>
+          <button class="chip" role="radio" data-valor="casa"><svg class="i"><use href="#i-home"/></svg><span>Casa</span></button>
+          <button class="chip" role="radio" data-valor="calle"><svg class="i"><use href="#i-pin"/></svg><span>Calle</span></button>
+          <button class="chip" role="radio" data-valor="turin"><svg class="i"><use href="#i-mole"/></svg><span>Turín</span></button>
         </div>
       </div>
       <label class="interruptor">
         <input type="checkbox" id="evitarHechos">
         <span class="pista" aria-hidden="true"></span>
-        Evitar planes que ya hicimos
+        <span>Evitar planes que ya hicimos</span>
       </label>
     </section>
 
-    <section class="zona-ruleta" aria-label="Ruleta">
+    <!-- Filtros picantes -->
+    <section class="tarjeta filtros" id="filtrosPicantes" aria-label="Nivel picante" hidden>
+      <div class="grupo-filtro">
+        <h2>Nivel</h2>
+        <div class="chips" role="radiogroup" aria-label="Nivel" data-filtro="nivel">
+          <button class="chip" role="radio" data-valor="todos"><svg class="i"><use href="#i-sparkle"/></svg><span>Todos</span></button>
+          <button class="chip" role="radio" data-valor="suave"><svg class="i"><use href="#i-heart"/></svg><span>Suave</span></button>
+          <button class="chip" role="radio" data-valor="atrevido"><svg class="i"><use href="#i-flame"/></svg><span>Atrevido</span></button>
+          <button class="chip" role="radio" data-valor="fuego"><svg class="i"><use href="#i-flame"/></svg><span>Fuego</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ruleta -->
+    <section class="zona-ruleta" id="zonaRuleta" aria-label="Ruleta">
       <div class="ruleta-marco">
         <div class="puntero" id="puntero" aria-hidden="true"></div>
-        <canvas id="ruleta" class="ruleta" role="img" aria-label="Ruleta con planes de citas"></canvas>
-        <button class="centro-ruleta" id="btnCentro" aria-label="Girar la ruleta">💗</button>
+        <canvas id="ruleta" class="ruleta" role="img" aria-label="Ruleta con planes"></canvas>
+        <button class="centro-ruleta" id="btnCentro" aria-label="Girar la ruleta">
+          <svg class="i"><use href="#i-heart"/></svg>
+        </button>
       </div>
-      <p class="info-ideas" id="infoIdeas" aria-live="polite"></p>
-      <button class="btn btn-principal btn-girar" id="btnGirar">Girar 🎡</button>
+      <div class="bajo-ruleta">
+        <p class="info-ideas" id="infoIdeas" aria-live="polite"></p>
+        <button class="btn-mini" id="btnBarajar" aria-label="Barajar los planes de la ruleta">
+          <svg class="i"><use href="#i-shuffle"/></svg><span>Barajar</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Accesos -->
+    <section class="accesos" aria-label="Más opciones">
+      <button class="acceso" id="btnSorpresa">
+        <svg class="i"><use href="#i-gift"/></svg>
+        <span>Cita sorpresa</span>
+      </button>
+      <button class="acceso" id="btnIdeas">
+        <svg class="i"><use href="#i-bulb"/></svg>
+        <span>Nuestras ideas</span>
+      </button>
+      <button class="acceso" id="btnHistorial">
+        <svg class="i"><use href="#i-book"/></svg>
+        <span>Historial</span>
+      </button>
+    </section>
+
+    <!-- Modo picante -->
+    <section class="tarjeta tarjeta-picante">
+      <label class="interruptor interruptor-picante">
+        <span class="icono-picante"><svg class="i"><use href="#i-flame"/></svg></span>
+        <span class="texto-picante">
+          <b>Modo picante</b>
+          <small id="txtPicante">Solo para nosotros · protegido con PIN</small>
+        </span>
+        <input type="checkbox" id="modoPicante">
+        <span class="pista" aria-hidden="true"></span>
+      </label>
     </section>
   </main>
 
-  <!-- Resultado -->
-  <dialog class="modal modal-resultado" id="modalResultado" aria-labelledby="resNombre">
-    <div class="tarjeta-resultado">
-      <p class="res-antetitulo">Vuestra próxima cita es…</p>
-      <div class="res-emoji" id="resEmoji">💖</div>
-      <h2 class="res-nombre" id="resNombre"></h2>
-      <p class="res-descripcion" id="resDescripcion"></p>
-      <div class="res-etiquetas" id="resEtiquetas"></div>
-      <div class="res-botones">
-        <button class="btn btn-principal" id="btnHecho">¡Hecho! 💖</button>
-        <button class="btn btn-secundario" id="btnOtraVez">Girar otra vez 🎡</button>
+  <!-- Botón fijo -->
+  <div class="dock">
+    <button class="btn btn-girar" id="btnGirar">
+      <svg class="i"><use href="#i-refresh"/></svg><span>Girar la ruleta</span>
+    </button>
+  </div>
+
+  <!-- Resultado: rasca y descubre -->
+  <dialog class="modal modal-centro" id="modalResultado" aria-labelledby="resTitulo">
+    <div class="tarjeta-modal tarjeta-resultado">
+      <button class="btn-cerrar" data-cerrar aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+      <p class="res-antetitulo" id="resTitulo">Vuestra próxima cita</p>
+      <div class="rasca" id="rasca">
+        <div class="rasca-contenido">
+          <div class="res-emoji" id="resEmoji"></div>
+          <h2 class="res-nombre" id="resNombre"></h2>
+          <p class="res-descripcion" id="resDescripcion"></p>
+          <div class="etiquetas" id="resEtiquetas"></div>
+        </div>
+        <canvas class="rasca-capa" id="rascaCapa" aria-hidden="true"></canvas>
       </div>
-      <button class="btn-texto" id="btnCerrarResultado">Cerrar</button>
+      <button class="btn-texto" id="btnRevelar"><svg class="i"><use href="#i-eye"/></svg>Descubrir sin rascar</button>
+      <div class="res-final" id="resFinal" hidden>
+        <label class="reto" id="resReto">
+          <input type="checkbox" id="retoAceptado">
+          <span class="reto-caja">
+            <span class="reto-cabecera"><svg class="i"><use href="#i-trophy"/></svg>Reto extra opcional</span>
+            <span class="reto-texto" id="resRetoTexto"></span>
+            <span class="reto-acepto">Aceptamos el reto</span>
+          </span>
+        </label>
+        <div class="res-botones">
+          <button class="btn btn-principal" id="btnHecho"><svg class="i"><use href="#i-check"/></svg><span>¡Cita hecha!</span></button>
+          <button class="btn btn-secundario" id="btnOtraVez"><svg class="i"><use href="#i-refresh"/></svg><span>Girar otra vez</span></button>
+        </div>
+      </div>
     </div>
   </dialog>
 
   <!-- Ideas propias -->
   <dialog class="modal hoja" id="modalIdeas" aria-labelledby="tituloIdeas">
-    <div class="hoja-contenido">
+    <div class="tarjeta-modal hoja-contenido">
       <div class="hoja-cabecera">
-        <h2 id="tituloIdeas">Añadir idea propia</h2>
-        <button class="btn-cerrar" data-cerrar aria-label="Cerrar">✕</button>
+        <h2 id="tituloIdeas">Nuestras ideas</h2>
+        <button class="btn-cerrar" data-cerrar aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
       </div>
+      <p class="nota" id="notaIdeas">Añadid vuestros propios planes. Se guardan en este móvil.</p>
       <form id="formIdea" class="formulario" autocomplete="off">
         <div class="fila">
           <label class="campo campo-emoji">
@@ -96,64 +228,148 @@
           </label>
           <label class="campo campo-crecer">
             <span>Plan</span>
-            <input type="text" id="ideaNombre" maxlength="60" placeholder="Ej.: Ir a ver patos al lago" required>
+            <input type="text" id="ideaNombre" maxlength="60" placeholder="Ej.: Cenar en la terraza" required>
           </label>
         </div>
         <label class="campo">
           <span>Descripción (opcional)</span>
-          <input type="text" id="ideaDescripcion" maxlength="120" placeholder="Un detalle que lo haga especial">
+          <input type="text" id="ideaDescripcion" maxlength="140" placeholder="Un detalle que lo haga especial">
         </label>
         <label class="campo">
-          <span>Categoría</span>
-          <select id="ideaCategoria">
-            <option>Romántico</option>
-            <option>Gastronomía</option>
-            <option>Relax</option>
-            <option>Diversión</option>
-            <option>Aventura</option>
-            <option>Cultura</option>
-            <option>Creativo</option>
-            <option>Juegos</option>
-          </select>
+          <span>Reto extra (opcional)</span>
+          <input type="text" id="ideaReto" maxlength="80" placeholder="Ej.: sin móviles">
         </label>
-        <fieldset class="campo">
-          <legend>Presupuesto</legend>
+        <div id="camposNormales" class="formulario">
+          <label class="campo">
+            <span>Categoría</span>
+            <select id="ideaCategoria">
+              <option>Romántico</option><option>Gastronomía</option><option>Relax</option>
+              <option>Diversión</option><option>Aventura</option><option>Cultura</option>
+              <option>Creativo</option><option>Juegos</option><option>Turín</option>
+            </select>
+          </label>
+          <fieldset class="campo">
+            <legend>Presupuesto</legend>
+            <div class="opciones">
+              <label><input type="radio" name="ideaPresupuesto" value="gratis" checked><span>Gratis</span></label>
+              <label><input type="radio" name="ideaPresupuesto" value="barato"><span>Barato</span></label>
+              <label><input type="radio" name="ideaPresupuesto" value="especial"><span>Especial</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="campo">
+            <legend>Lugar</legend>
+            <div class="opciones">
+              <label><input type="radio" name="ideaLugar" value="casa" checked><span>Casa</span></label>
+              <label><input type="radio" name="ideaLugar" value="calle"><span>Calle</span></label>
+              <label><input type="radio" name="ideaLugar" value="turin"><span>Turín</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <fieldset class="campo" id="camposPicantes" hidden>
+          <legend>Nivel picante</legend>
           <div class="opciones">
-            <label><input type="radio" name="ideaPresupuesto" value="gratis" checked><span>🆓 Gratis</span></label>
-            <label><input type="radio" name="ideaPresupuesto" value="barato"><span>🪙 Barato</span></label>
-            <label><input type="radio" name="ideaPresupuesto" value="especial"><span>💎 Especial</span></label>
+            <label><input type="radio" name="ideaNivel" value="suave" checked><span>Suave</span></label>
+            <label><input type="radio" name="ideaNivel" value="atrevido"><span>Atrevido</span></label>
+            <label><input type="radio" name="ideaNivel" value="fuego"><span>Fuego</span></label>
           </div>
         </fieldset>
-        <fieldset class="campo">
-          <legend>Lugar</legend>
-          <div class="opciones">
-            <label><input type="radio" name="ideaLugar" value="casa" checked><span>🏠 En casa</span></label>
-            <label><input type="radio" name="ideaLugar" value="calle"><span>🌆 En la calle</span></label>
-          </div>
-        </fieldset>
-        <button type="submit" class="btn btn-principal">Guardar idea 💌</button>
+        <button type="submit" class="btn btn-principal"><svg class="i"><use href="#i-plus"/></svg><span>Guardar idea</span></button>
       </form>
-
-      <h3 class="subtitulo">Mis ideas</h3>
+      <h3 class="subtitulo">Añadidas por nosotros</h3>
       <ul class="lista" id="listaPropias"></ul>
-      <p class="vacio" id="vacioPropias">Aún no habéis añadido ideas propias.</p>
+      <p class="vacio" id="vacioPropias">Todavía no hay ideas propias.</p>
     </div>
   </dialog>
 
   <!-- Historial -->
   <dialog class="modal hoja" id="modalHistorial" aria-labelledby="tituloHistorial">
-    <div class="hoja-contenido">
+    <div class="tarjeta-modal hoja-contenido">
       <div class="hoja-cabecera">
-        <h2 id="tituloHistorial">Nuestro historial 📖</h2>
-        <button class="btn-cerrar" data-cerrar aria-label="Cerrar">✕</button>
+        <h2 id="tituloHistorial">Nuestro historial</h2>
+        <button class="btn-cerrar" data-cerrar aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
       </div>
-      <p class="resumen-historial" id="resumenHistorial"></p>
+      <div class="resumen" id="resumenHistorial"></div>
       <ul class="lista" id="listaHistorial"></ul>
-      <p class="vacio" id="vacioHistorial">Todavía no hay citas marcadas como hechas. ¡A girar! 🎡</p>
-      <button class="btn-texto peligro" id="btnBorrarHistorial" hidden>Borrar todo el historial</button>
+      <p class="vacio" id="vacioHistorial">Todavía no hay citas hechas. ¡A girar!</p>
+      <button class="btn-texto peligro" id="btnBorrarHistorial" hidden><svg class="i"><use href="#i-trash"/></svg>Borrar este historial</button>
     </div>
   </dialog>
 
+  <!-- Cita sorpresa -->
+  <dialog class="modal hoja" id="modalSorpresa" aria-labelledby="tituloSorpresa">
+    <div class="tarjeta-modal hoja-contenido">
+      <div class="hoja-cabecera">
+        <h2 id="tituloSorpresa">Cita sorpresa</h2>
+        <button class="btn-cerrar" data-cerrar aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div id="sorpresaPaso1" class="formulario">
+        <p class="nota">Que tu pareja no mire. Gira en secreto y envíale una invitación bonita. Se usan los filtros actuales.</p>
+        <fieldset class="campo">
+          <legend>¿Quién invita?</legend>
+          <div class="opciones">
+            <label><input type="radio" name="quienInvita" value="jose" checked><span>José invita</span></label>
+            <label><input type="radio" name="quienInvita" value="zareli"><span>Zareli invita</span></label>
+          </div>
+        </fieldset>
+        <div class="fila">
+          <label class="campo campo-crecer">
+            <span>Día</span>
+            <input type="date" id="sorpresaFecha">
+          </label>
+          <label class="campo campo-hora">
+            <span>Hora</span>
+            <input type="time" id="sorpresaHora" value="20:00">
+          </label>
+        </div>
+        <label class="campo">
+          <span>Mensaje (opcional)</span>
+          <input type="text" id="sorpresaMensaje" maxlength="100" placeholder="Ej.: Ponte guapa, paso a buscarte">
+        </label>
+        <label class="interruptor">
+          <input type="checkbox" id="sorpresaRevelar">
+          <span class="pista" aria-hidden="true"></span>
+          <span>Revelar el plan en la invitación (si no, solo una pista)</span>
+        </label>
+        <button class="btn btn-principal" id="btnGirarSecreto"><svg class="i"><use href="#i-lock"/></svg><span>Girar en secreto</span></button>
+      </div>
+
+      <div id="sorpresaPaso2" hidden>
+        <div class="secreto" id="secreto">
+          <p class="secreto-titulo">Solo para tus ojos</p>
+          <div class="secreto-emoji" id="secretoEmoji"></div>
+          <p class="secreto-plan" id="secretoPlan"></p>
+        </div>
+        <div class="invitacion" id="invitacion"></div>
+        <div class="res-botones">
+          <button class="btn btn-principal" id="btnCompartir"><svg class="i"><use href="#i-share"/></svg><span>Compartir invitación</span></button>
+          <button class="btn btn-secundario" id="btnWhatsApp"><svg class="i"><use href="#i-chat"/></svg><span>Enviar texto por WhatsApp</span></button>
+          <button class="btn-texto" id="btnOtraSorpresa"><svg class="i"><use href="#i-refresh"/></svg>Girar otra sorpresa</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- PIN -->
+  <dialog class="modal modal-centro" id="modalPin" aria-labelledby="pinTitulo">
+    <div class="tarjeta-modal tarjeta-pin">
+      <button class="btn-cerrar" data-cerrar aria-label="Cancelar"><svg class="i"><use href="#i-x"/></svg></button>
+      <div class="pin-icono"><svg class="i"><use href="#i-lock"/></svg></div>
+      <h2 id="pinTitulo">Introduce el PIN</h2>
+      <p class="nota" id="pinNota"></p>
+      <div class="pin-puntos" id="pinPuntos" aria-live="polite"><i></i><i></i><i></i><i></i></div>
+      <div class="teclado" id="teclado">
+        <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
+        <button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
+        <button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button>
+        <span></span><button data-n="0">0</button>
+        <button data-borrar aria-label="Borrar"><svg class="i"><use href="#i-back"/></svg></button>
+      </div>
+      <button class="btn-texto" id="btnOlvidePin" hidden>Olvidé el PIN</button>
+    </div>
+  </dialog>
+
+  <div class="efectos" id="efectos" aria-hidden="true"></div>
   <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>

@@ -1,29 +1,54 @@
-/* Service worker: guarda la app para que funcione sin conexión */
-const CACHE = "ruleta-citas-v1";
-const ARCHIVOS = ["./", "./index.html", "./style.css", "./script.js", "./manifest.json", "./icon.svg"];
+/* Service worker: la app funciona sin conexión */
+const VERSION = "ruleta-citas-v2";
+const FUENTES = "ruleta-citas-fuentes-v1";
+const ARCHIVOS = [
+  "./", "./index.html", "./style.css", "./script.js", "./manifest.json",
+  "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"
+];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((claves) => Promise.all(claves.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((ks) => Promise.all(ks.filter((k) => k !== VERSION && k !== FUENTES).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-// Primero la red (para recibir cambios), y si no hay conexión, la copia guardada
+const conTiempo = (promesa, ms) => new Promise((ok, mal) => {
+  const t = setTimeout(() => mal(new Error("timeout")), ms);
+  promesa.then((r) => { clearTimeout(t); ok(r); }, (err) => { clearTimeout(t); mal(err); });
+});
+
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET" || !e.request.url.startsWith(self.location.origin)) return;
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+
+  // Fuentes de Google: primero la copia guardada
+  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
+    e.respondWith(
+      caches.open(FUENTES).then((c) => c.match(req).then((r) => r || fetch(req).then((resp) => {
+        if (resp.ok || resp.type === "opaque") c.put(req, resp.clone());
+        return resp;
+      }).catch(() => new Response("", { status: 503 }))))
+    );
+    return;
+  }
+
+  if (url.origin !== self.location.origin) return;
+
+  // Archivos de la app: primero la red (para recibir cambios) y, si no hay conexión, la copia guardada
   e.respondWith(
-    fetch(e.request)
+    conTiempo(fetch(req), 4000)
       .then((resp) => {
-        const copia = resp.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copia));
+        if (resp.ok) { const copia = resp.clone(); caches.open(VERSION).then((c) => c.put(req, copia)); }
         return resp;
       })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }).then((r) => r || caches.match("./index.html")))
+      .catch(() => caches.match(req, { ignoreSearch: true })
+        .then((r) => r || (req.mode === "navigate" ? caches.match("./index.html") : Response.error())))
   );
 });
