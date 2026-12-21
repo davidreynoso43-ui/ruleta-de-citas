@@ -1,5 +1,5 @@
 /* Service worker: la app funciona sin conexión */
-const VERSION = "ruleta-citas-v3";
+const VERSION = "ruleta-citas-v4";
 const FUENTES = "ruleta-citas-fuentes-v1";
 const ARCHIVOS = [
   "./", "./index.html", "./style.css", "./script.js", "./manifest.json",

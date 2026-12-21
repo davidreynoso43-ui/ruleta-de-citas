@@ -5,6 +5,7 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { min-height: 100%; }
+html { overflow-x: clip; }
 body {
   margin: 0; min-height: 100dvh; overflow-x: clip;
   background: var(--noche); color: var(--tinta);
@@ -136,3 +137,5 @@ dialog p a { color: var(--vela); }
 #aviso.ver { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) { .carta.sale { animation: none; } .giro .rueda, .ficha { transition: none; } }
+
+.carta .giro-texto { margin-top: 10px; padding: 12px; border-radius: 14px; background: #f3cdc9; }

@@ -21,14 +21,17 @@
   const pasarTurno = () => { E.turno = 1 - E.turno; guardar(); };
 
   // Baraja: no repite hasta agotar todas las cartas
-  const barajas = {};
+  const barajas = (E.barajas ??= {}); // se guarda: las cartas vistas no vuelven al recargar
   const sacar = (clave, lista) => {
+    clave += ":" + lista.length;
     if (!barajas[clave]?.length) {
       const l = lista.map((_, i) => i);
       for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
       barajas[clave] = l;
     }
-    return lista[barajas[clave].pop()];
+    const i = barajas[clave].pop();
+    guardar();
+    return lista[i];
   };
 
   let tAviso;
@@ -127,7 +130,7 @@
       rueda.style.transform = `rotate(${giroTotal}deg)`;
       const id = setTimeout(() => {
         vibrar([30, 40, 60]);
-        const x = DATOS.ruleta[k], [t, s] = x.t[E.nivel], texto = decir(t);
+        const x = DATOS.ruleta[k], [t, s] = sacar("ruleta" + k + E.nivel, x.t[E.nivel]), texto = decir(t);
         $("#sale").innerHTML = `<article class="carta sale" style="min-height:230px">${favHTML(JUEGOS.ruleta.n, texto)}<h2>${x.n}</h2><p>${esc(texto)}</p>${relojHTML(s)}</article><button class="btn solo" id="hecho">Hecho, siguiente turno</button>`;
         $("#hecho").onclick = () => { pasarTurno(); pintar(); };
         $("#sale").scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "center" });
@@ -161,8 +164,15 @@
       vista.innerHTML = nivelesHTML() + `<article class="carta sale">${favHTML(JUEGOS.rol.n, `${x.t}. ${x.l}. «${x.f}» ${x.g}`)}
         <h2>${x.t}</h2><p class="nota">${x.l}</p>
         <div class="papeles"><div><b>${esc(E.nombres[p])}</b>${x.x}</div><div><b>${esc(E.nombres[q])}</b>${x.y}</div></div>
-        <p>«${x.f}»</p><p class="nota">Regla: ${x.g}</p></article>
+        <p>«${x.f}»</p><p class="nota">Regla: ${x.g}</p><div id="giros" aria-live="polite"></div></article>
+        <button class="btn sec solo" id="giro">Giro sorpresa</button>
         <div class="fila"><button class="btn sec" id="cambiar">Cambiar papeles</button><button class="btn" id="otra">Otra escena</button></div>` + PIE;
+      let giros = 0;
+      $("#giro").onclick = () => {
+        $("#giros").insertAdjacentHTML("beforeend", `<p class="nota giro-texto">${x.s[giros++]}</p>`);
+        vibrar(30);
+        $("#giro").hidden = giros >= x.s.length;
+      };
       $("#cambiar").onclick = () => { cambio = !cambio; ver(); };
       $("#otra").onclick = nueva;
     };
@@ -171,7 +181,7 @@
 
   const posiciones = () => {
     const x = sacar("pos" + E.nivel, porNivel(DATOS.posiciones));
-    vista.innerHTML = nivelesHTML() + `<div class="rasca"><article class="carta" id="secreto" inert>${favHTML(JUEGOS.posiciones.n, `${x.t}. ${x.d}`)}${icono(x.i)}<h2>${x.t}</h2><p>${x.d}</p><p class="nota">${x.e}</p></article><canvas aria-hidden="true"></canvas></div>
+    vista.innerHTML = nivelesHTML() + `<div class="rasca"><article class="carta" id="secreto" inert>${favHTML(JUEGOS.posiciones.n, `${x.t}. ${x.d}`)}${icono(x.i)}<h2>${x.t}</h2><p>${x.d}</p><p class="nota">${x.e}</p><p class="nota"><b>Variante:</b> ${x.v}</p><p class="nota"><b>Ritmo:</b> ${x.r}</p></article><canvas aria-hidden="true"></canvas></div>
       <button class="btn sec solo" id="abrir">Descubrir sin rascar</button><button class="btn solo" id="otra" hidden>Otra tarjeta</button>` + PIE;
     const cv = $(".rasca canvas"), g = cv.getContext("2d"), r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
     cv.width = r.width * dpr; cv.height = r.height * dpr; g.scale(dpr, dpr);
@@ -213,7 +223,7 @@
     const m = puntos.sabores;
     vista.innerHTML = nivelesHTML() + marcador(m) + `<article class="carta">${icono("antifaz")}<p>${esc(B())} se tapa los ojos y ${esc(A())} coge el móvil.</p><p class="nota">Descartad antes lo que no podáis comer.</p></article><button class="btn solo" id="ver">Ver el sabor secreto</button>` + PIE;
     const ver = () => {
-      const s = sacar("sabores", DATOS.sabores), como = azar(DATOS.servir[E.nivel]);
+      const s = sacar("sabores", DATOS.sabores), como = sacar("servir" + E.nivel, DATOS.servir[E.nivel]);
       vista.innerHTML = nivelesHTML() + marcador(m) + `<article class="carta sale"><p class="nota">Solo para ${esc(A())}</p><h2>${s}</h2><p>Dáselo a probar ${como}.</p></article>
         <div class="fila"><button class="btn sec" id="no">Ha fallado</button><button class="btn" id="si">Ha acertado</button></div>
         <button class="btn sec solo" id="otro" style="margin-top:10px">No lo tenemos, otro</button>`;
@@ -224,7 +234,7 @@
     const fin = (bien) => {
       const quien = B();
       if (bien) m[1 - E.turno]++;
-      vista.innerHTML = nivelesHTML() + marcador(m) + `<article class="carta sale">${icono(bien ? "estrella" : "lazo")}<h2>${bien ? "¡Acierto!" : "Fallo"}</h2><p>${esc(quien)}: ${azar(bien ? DATOS.acierto : DATOS.fallo).replace(/^./, (c) => c.toLowerCase())}</p></article><button class="btn solo" id="sigue">Cambiar los papeles</button>` + PIE;
+      vista.innerHTML = nivelesHTML() + marcador(m) + `<article class="carta sale">${icono(bien ? "estrella" : "lazo")}<h2>${bien ? "¡Acierto!" : "Fallo"}</h2><p>${esc(quien)}: ${(bien ? sacar("acierto" + E.nivel, DATOS.acierto[E.nivel]) : sacar("fallo" + E.nivel, DATOS.fallo[E.nivel])).replace(/^./, (c) => c.toLowerCase())}</p></article><button class="btn solo" id="sigue">Cambiar los papeles</button>` + PIE;
       $("#sigue").onclick = () => { pasarTurno(); pintar(); };
     };
     $("#ver").onclick = ver;
@@ -254,10 +264,11 @@
       });
       const z = DATOS.diana[k];
       if (z) m[E.turno] += z.p;
+      const [premio, seg] = [sacar("diana" + k + E.nivel, z ? z.t[E.nivel] : DATOS.dianaFuera[E.nivel])].flat();
       const gana = m[E.turno] >= META, quien = A();
-      const texto = gana ? `${quien} gana la partida y pide un deseo. ${B()} lo cumple.` : decir(z ? z.t[E.nivel] : DATOS.dianaFuera[E.nivel]);
+      const texto = gana ? `${quien} gana la partida y pide un deseo. ${B()} lo cumple.` : decir(premio);
       $(".marcador").outerHTML = marcador(m);
-      $("#sale").innerHTML = `<article class="carta sale" style="min-height:210px;padding-block:28px"><h2>${gana ? "¡Victoria!" : z ? `${z.n} +${z.p}` : "Fuera"}</h2><p>${esc(texto)}</p></article><button class="btn solo" id="sigue">${gana ? "Jugar otra vez" : "Siguiente turno"}</button>`;
+      $("#sale").innerHTML = `<article class="carta sale" style="min-height:210px;padding-block:28px"><h2>${gana ? "¡Victoria!" : z ? `${z.n} +${z.p}` : "Fuera"}</h2><p>${esc(texto)}</p>${gana ? "" : relojHTML(seg)}</article><button class="btn solo" id="sigue">${gana ? "Jugar otra vez" : "Siguiente turno"}</button>`;
       $("#sigue").onclick = () => { if (gana) puntos.diana = [0, 0]; pasarTurno(); pintar(); };
       $("#sale").scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "end" });
     };
