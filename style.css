@@ -489,6 +489,7 @@ html[data-tema="oscuro"] .acceso .i, html.picante .acceso .i { color: var(--cham
 
 /* ---------- Tarjeta picante ---------- */
 .tarjeta-picante { padding: 6px 14px; }
+.enlace-juegos { margin: 4px 0 12px; text-decoration: none; }
 .interruptor-picante { padding: 10px 0; color: var(--texto); }
 .icono-picante {
   display: grid;

@@ -909,6 +909,7 @@
     estado.picante = si;
     $("#modoPicante").checked = si;
     $("#txtPicante").textContent = si ? "Activado · se apaga al cerrar la app" : "Solo para nosotros · protegido con PIN";
+    $("#enlaceJuegos").hidden = !si;
     aplicarTema();
     pintarFiltros();
     elegirPorciones();
@@ -922,6 +923,11 @@
     pinState.modo = leer(CLAVES.pin, null) ? "entrar" : "crear";
     pintarPin();
     abrir(modales.pin);
+  });
+
+  // Ya se ha escrito el PIN aquí: los juegos no lo vuelven a pedir en esta sesión
+  $("#enlaceJuegos").addEventListener("click", () => {
+    try { sessionStorage.setItem("nocheDeDos.abierto", "1"); } catch { /* lo pedirá otra vez */ }
   });
 
   // ---------- Cita sorpresa ----------

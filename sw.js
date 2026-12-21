@@ -1,9 +1,11 @@
 /* Service worker: la app funciona sin conexión */
-const VERSION = "ruleta-citas-v2";
+const VERSION = "ruleta-citas-v3";
 const FUENTES = "ruleta-citas-fuentes-v1";
 const ARCHIVOS = [
   "./", "./index.html", "./style.css", "./script.js", "./manifest.json",
-  "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"
+  "./icon.svg", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png",
+  "./juegos/", "./juegos/index.html", "./juegos/app.css", "./juegos/datos.js", "./juegos/dibujos.js", "./juegos/app.js",
+  "./juegos/manifest.json", "./juegos/icon.svg", "./juegos/icon-192.png", "./juegos/icon-512.png"
 ];
 
 self.addEventListener("install", (e) => {
